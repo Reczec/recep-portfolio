@@ -27,7 +27,7 @@
         <a href="#kenntnisse" data-i18n="navSkills">Skills</a>
         <a href="#kontakt" data-i18n="navContact">Contact</a>
       </nav>
-      <div class="lang" role="group" aria-label="Sprache / Language">
+      <div class="lang" role="group" aria-label="Sprache / Language" data-active="en">
         <button type="button" data-lang="de" aria-pressed="false" lang="de">DE</button>
         <button type="button" data-lang="en" aria-pressed="true" lang="en">EN</button>
       </div>
@@ -67,6 +67,15 @@
     <section class="wrap section" id="werdegang" aria-labelledby="h-path">
       <h2 id="h-path" data-i18n="hPath">Background</h2>
       <div class="body">
+        <h3 class="group-title" data-i18n="gEdu">Education</h3>
+        <article class="entry">
+          <p class="when" data-i18n="fhWhen">from 02 / 2027</p>
+          <div class="entry-body">
+            <h3>FH Technikum Wien</h3>
+            <p class="meta" data-i18n="fhMeta">BSc Business Informatics, evening programme</p>
+            <p data-i18n="fhText">Entry into the second semester.</p>
+          </div>
+        </article>
         <article class="entry">
           <p class="when">09 / 2020 – 06 / 2026</p>
           <div class="entry-body">
@@ -77,12 +86,27 @@
             <p data-i18n="eduElec">Electives: Technically Innovative Projects, Volleyball</p>
           </div>
         </article>
+
+        <h3 class="group-title" data-i18n="gWork">Work experience</h3>
+        <article class="entry">
+          <p class="when" data-i18n="axisWhen">04 / 2025 – present</p>
+          <div class="entry-body">
+            <h3 data-i18n="axisTitle">Axis Trading and Marketing e.U., Vienna</h3>
+            <p class="meta">IT &amp; Digital Operations Specialist</p>
+          </div>
+        </article>
+        <article class="entry">
+          <p class="when" data-i18n="billaWhen">10 / 2026 – present</p>
+          <div class="entry-body">
+            <h3 data-i18n="billaTitle">BILLA AG, Vienna</h3>
+            <p class="meta" data-i18n="billaMeta">Retail sales associate, food and non-food (part-time)</p>
+          </div>
+        </article>
         <article class="entry">
           <p class="when">11 / 2022 – 05 / 2024</p>
           <div class="entry-body">
             <h3 data-i18n="workTitle">SPAR Austria, Vienna</h3>
             <p class="meta" data-i18n="workMeta">Retail associate, checkout (part-time)</p>
-            <p data-i18n="workText">Customer service and checkout; responsible handling of cash and goods. Accurate work under time pressure.</p>
           </div>
         </article>
       </div>
@@ -110,7 +134,7 @@
           <p class="when">10 / 2026</p>
           <div class="entry-body">
             <h3>Constellate</h3>
-            <p class="meta" data-i18n="p3Meta">Rare disease knowledge graph · Hack-Nation 7th Global AI Hackathon, Vienna Hub · built together as a team</p>
+            <p class="meta" data-i18n="p3Meta">Rare disease knowledge graph · Hack-Nation 7th Global AI Hackathon · built together as a team</p>
             <p data-i18n="p3Text">A knowledge graph that structures rare diseases by underlying mechanisms rather than by name alone.</p>
             <ul class="tags" aria-label="Technologies" data-i18n-attr="aria-label:techLabel"><li>Python</li><li>Next.js</li><li>OpenAI API</li><li>Vercel</li></ul>
             <p class="links">
@@ -125,7 +149,7 @@
           <div class="entry-body">
             <h3>Signly</h3>
             <p class="meta" data-i18n="p2Meta">Real-time ASL recognition · HACK_002 24h AI Hackathon</p>
-            <p data-i18n="p2Text">A browser-based prototype that recognises isolated ASL signs via webcam, running directly on the device.</p>
+            <p data-i18n="p2Text">A browser-based prototype that recognises 12 ASL signs via webcam, running directly on the device.</p>
             <p class="stack" aria-hidden="true">Webcam &rarr; MediaPipe &rarr; ONNX Runtime Web</p>
             <ul class="tags" aria-label="Technologies" data-i18n-attr="aria-label:techLabel"><li>React</li><li>TypeScript</li><li>MediaPipe</li><li>ONNX Runtime Web</li><li>Python</li></ul>
             <p class="links"><a href="https://github.com/Reczec/signly" target="_blank" rel="noopener noreferrer"><span data-i18n="codeGh">Code on GitHub</span><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg></a></p>

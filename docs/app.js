@@ -34,19 +34,28 @@
     p1Meta: "Diplomarbeit · Teamprojekt",
     p1Text: "Webbasierte Wissensdatenbank für ein KI-gestütztes medizinisches Assistenzsystem. Mein Schwerpunkt war die Wissensdatenbank (Einträge verwalten, Kategorien, Suche und Filter).",
     p2Meta: "ASL-Erkennung in Echtzeit · HACK_002 24h AI Hackathon",
-    p2Text: "Browser-Prototyp, der einzelne ASL-Zeichen per Webcam direkt auf dem Gerät erkennt.",
+    p2Text: "Browser-Prototyp, der zwölf ASL-Gebärden per Webcam direkt auf dem Gerät erkennt.",
     codeGh: "Code auf GitHub",
     demo: "Demo",
-    p3Meta: "Wissensgraph für seltene Erkrankungen · Hack-Nation 7th Global AI Hackathon, Vienna Hub · gemeinsam im Team entwickelt",
+    p3Meta: "Wissensgraph für seltene Erkrankungen · Hack-Nation 7th Global AI Hackathon · gemeinsam im Team entwickelt",
     p3Text: "Ein Wissensgraph, der seltene Erkrankungen nach zugrunde liegenden Mechanismen statt nur nach Namen strukturiert.",
     hPath: "Werdegang",
     eduMeta: "Reife- und Diplomprüfung, Wirtschaftsingenieurwesen – Betriebsinformatik",
     eduIT: "IT: Softwareentwicklung und Projektmanagement, Datenbanken, Informatik und Informationssysteme (ERP mit SAP und Odoo), Netzwerke und Embedded Software, Cloud Computing und Infrastructure",
     eduBiz: "Wirtschaft und Technik: Betriebstechnik, Unternehmensführung und Wirtschaftsrecht, Angewandte Mathematik, Angewandte Mechatronik, Laboratorium",
     eduElec: "Freigegenstände: Technisch innovative Projekte, Volleyball",
+    gEdu: "Ausbildung",
+    gWork: "Berufserfahrung",
+    fhWhen: "ab 02 / 2027",
+    fhMeta: "Bachelor Wirtschaftsinformatik (BSc), Abendform",
+    fhText: "Einstieg ins 2. Semester.",
+    axisWhen: "04 / 2025 – heute",
+    axisTitle: "Axis Trading and Marketing e.U., Wien",
+    billaWhen: "10 / 2026 – heute",
+    billaTitle: "BILLA AG, Wien",
+    billaMeta: "Verkäufer Food/Non-Food (Teilzeit)",
     workTitle: "SPAR Österreich, Wien",
-    workMeta: "Marktmitarbeiter, Kassa (geringfügig)",
-    workText: "Kundenbetreuung und Kassa; verantwortlicher Umgang mit Bargeld und Waren. Genaues Arbeiten unter Zeitdruck.",
+    workMeta: "Marktmitarbeiter mit Schwerpunkt Kassa (geringfügig)",
     hSkills: "Kenntnisse",
     gDev: "Entwicklung",
     gDevV: "Python, FastAPI, REST-API, SQL / SQLite, HTML / CSS, JavaScript, TypeScript / React (Grundlagen), Git / GitHub",
@@ -82,6 +91,11 @@
     return { el: el, attr: parts[0], key: parts[1], en: el.getAttribute(parts[0]) };
   });
   var hrefs = Array.prototype.slice.call(document.querySelectorAll("[data-href-de]"));
+  var toggle = document.querySelector(".lang");
+  var current = "en";
+  var FADE_MS = 180;
+  var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)");
+  var pending = null;
 
   function read() {
     try { return localStorage.getItem(KEY); } catch (e) { return null; }
@@ -97,6 +111,8 @@
   }
 
   function apply(lang) {
+    current = lang;
+    if (toggle) toggle.setAttribute("data-active", lang);
     var dict = lang === "de" ? DE : en;
     root.lang = lang;
     document.title = dict.title;
@@ -116,12 +132,26 @@
     });
   }
 
-  buttons.forEach(function (b) {
-    b.addEventListener("click", function () {
-      var lang = b.getAttribute("data-lang");
-      apply(lang);
-      write(lang);
+  /* Fade the texts out, swap them while invisible, fade back in. */
+  function switchTo(lang) {
+    if (lang === current && !pending) return;
+    write(lang);
+    if (toggle) toggle.setAttribute("data-active", lang);
+    buttons.forEach(function (b) {
+      b.setAttribute("aria-pressed", String(b.getAttribute("data-lang") === lang));
     });
+    if (reduceMotion && reduceMotion.matches) { apply(lang); return; }
+    if (pending) clearTimeout(pending);
+    root.classList.add("i18n-out");
+    pending = setTimeout(function () {
+      pending = null;
+      apply(lang);
+      root.classList.remove("i18n-out");
+    }, FADE_MS);
+  }
+
+  buttons.forEach(function (b) {
+    b.addEventListener("click", function () { switchTo(b.getAttribute("data-lang")); });
   });
 
   var start = initial();
