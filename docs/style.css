@@ -123,6 +123,30 @@ h3 { font-size: 1.375rem; letter-spacing: -0.02em; line-height: 1.2; margin-bott
 .foot summary:hover { color: var(--text); }
 .foot p { max-width: 62ch; margin: 6px 0 0; }
 
+/* ---------- Life: glow, progress, previews, reveal ---------- */
+body { background:
+  radial-gradient(60rem 40rem at 85% -10%, rgba(157, 180, 255, 0.14), transparent 60%),
+  radial-gradient(40rem 30rem at -10% 30%, rgba(157, 180, 255, 0.05), transparent 60%),
+  var(--bg) no-repeat; }
+.progress { position: fixed; top: 0; left: 0; right: 0; height: 2px; z-index: 11; background: var(--accent); transform-origin: 0 50%; transform: scaleX(var(--p, 0)); pointer-events: none; }
+.dot { position: relative; }
+.dot::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: var(--accent); animation: ping 2.4s var(--ease) infinite; }
+@keyframes ping { 0% { transform: scale(1); opacity: .6; } 70%, 100% { transform: scale(3); opacity: 0; } }
+.nav a { position: relative; transition: color .2s; }
+.nav a::after { content: ""; position: absolute; left: 10px; right: 10px; bottom: 6px; height: 1px; background: var(--accent); transform: scaleX(0); transform-origin: 0 50%; transition: transform .4s var(--ease); }
+.nav a[aria-current="true"] { color: var(--text); }
+.nav a[aria-current="true"]::after, .nav a:hover::after { transform: scaleX(1); }
+
+.shot { display: block; margin: 0 0 20px; max-width: 560px; aspect-ratio: 16 / 10; overflow: hidden; border-radius: 8px; border: 1px solid var(--line-strong); background: var(--bg-raised); box-shadow: 0 18px 40px -24px rgba(0, 0, 0, .9); transition: border-color .3s, transform .5s var(--ease), box-shadow .5s var(--ease); }
+.shot img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; transition: transform .8s var(--ease); }
+.projects .entry:hover .shot { border-color: rgba(157, 180, 255, .45); transform: translateY(-3px); box-shadow: 0 26px 50px -24px rgba(157, 180, 255, .25); }
+.projects .entry:hover .shot img { transform: scale(1.03); }
+.tags li { transition: border-color .2s, color .2s; }
+.tags li:hover { border-color: var(--muted); color: var(--text); }
+
+.js .reveal { opacity: 0; transform: translateY(18px); transition: opacity .7s var(--ease), transform .7s var(--ease); }
+.js .reveal.in { opacity: 1; transform: none; }
+
 /* ---------- Mobile: portrait after the text ---------- */
 @media (max-width: 959px) { .portrait { max-width: 320px; } }
 @media (max-width: 380px) { .quick { gap: 16px; } .downloads a { padding: 0 14px; } }
@@ -148,9 +172,12 @@ h3 { font-size: 1.375rem; letter-spacing: -0.02em; line-height: 1.2; margin-bott
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
+  .js .reveal { opacity: 1; transform: none; }
+  .dot::after, .progress { display: none; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
 @media print {
-  .bar, .skip { display: none; }
+  .bar, .skip, .progress { display: none; }
+  .js .reveal { opacity: 1; transform: none; }
   body { background: #fff; color: #000; }
 }

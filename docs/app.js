@@ -156,4 +156,49 @@
 
   var start = initial();
   if (start !== "en") apply(start);
+
+  /* ---------- Life: reveal on scroll, active nav link, progress bar ---------- */
+  var still = reduceMotion && reduceMotion.matches;
+
+  if ("IntersectionObserver" in window) {
+    var revealEls = Array.prototype.slice.call(document.querySelectorAll(".facts, .section h2, .entry, .groups > div, .contact, .downloads, .group-title"));
+    if (!still) {
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
+        });
+      }, { rootMargin: "0px 0px -8% 0px", threshold: 0.08 });
+      revealEls.forEach(function (el) { el.classList.add("reveal"); io.observe(el); });
+    }
+
+    var links = Array.prototype.slice.call(document.querySelectorAll(".nav a[href^='#']"));
+    var byId = {};
+    links.forEach(function (a) { byId[a.getAttribute("href").slice(1)] = a; });
+    var spy = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        links.forEach(function (a) { a.removeAttribute("aria-current"); });
+        var a = byId[e.target.id];
+        if (a) a.setAttribute("aria-current", "true");
+      });
+    }, { rootMargin: "-45% 0px -50% 0px" });
+    Object.keys(byId).forEach(function (id) {
+      var sec = document.getElementById(id);
+      if (sec) spy.observe(sec);
+    });
+  }
+
+  var bar = document.querySelector(".progress");
+  if (bar && !still) {
+    var ticking = false;
+    var update = function () {
+      ticking = false;
+      var max = document.documentElement.scrollHeight - window.innerHeight;
+      bar.style.setProperty("--p", max > 0 ? Math.min(1, window.scrollY / max).toFixed(4) : "0");
+    };
+    window.addEventListener("scroll", function () {
+      if (!ticking) { ticking = true; requestAnimationFrame(update); }
+    }, { passive: true });
+    update();
+  }
 })();
