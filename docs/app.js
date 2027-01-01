@@ -53,7 +53,7 @@
     axisTitle: "Axis Trading and Marketing e.U., Wien",
     axis1: "Aufbau und Betreuung des Shopify-Webshops und der WordPress-Firmenwebsite.",
     axis2: "Online-Werbung (Google Ads, Meta, TikTok), FreeFinance, E-Mail und allgemeine IT.",
-    billaWhen: "10 / 2026 – heute",
+    billaWhen: "10 / 2026 – 12 / 2026",
     billaTitle: "BILLA AG, Wien",
     billaMeta: "Verkäufer Food/Non-Food (Teilzeit)",
     workTitle: "SPAR Österreich, Wien",
